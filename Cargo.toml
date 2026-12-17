@@ -1,0 +1,25 @@
+[package]
+name = "lumina"
+version = "1.0.0"
+edition = "2021"
+authors = ["Jakub Bartoš"]
+license = "MIT"
+description = "Lumina — Cross-platform desktop hub for Antigravity quotas, Google Colab compute units, Gemini plans, and Google AI developer tools"
+repository = "https://github.com/KreshLaDoge/lumina"
+keywords = ["google-cloud", "gemini", "colab", "desktop-widget", "egui"]
+categories = ["gui", "development-tools"]
+
+[dependencies]
+eframe = "0.31"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+directories = "6"
+open = "5"
+chrono = { version = "0.4", features = ["serde"] }
+ureq = { version = "2", features = ["json"] }
+arboard = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
